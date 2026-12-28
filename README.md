@@ -127,6 +127,8 @@ python3 build_dashboard.py --merge-notes ~/Downloads/alpha_notes_export.json --o
 
 ## 新手入门 & 顾问面试小建议
 
+> 📄 完整版备考与面试复盘笔记见：[docs/interview-experience.md](docs/interview-experience.md)
+
 如果你正在入门 WorldQuant BRAIN 或准备顾问面试，可以按这条最省力的路线来：
 
 1. **打牢官方基础**：把官网的 **Tutorial** 亲手做一遍，再把 **Learn** 板块系统看一遍，基础指标、回测规则和大部分高频操作符基本就够用了。
