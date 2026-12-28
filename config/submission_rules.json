@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "提交前检查的唯一阈值来源。check_submission.py、run_batch_sim.py、evolve_skill.py 和 build_dashboard.py 均读取此文件。",
+  "hold": {
+    "enabled": false,
+    "reason_zh": "如需阶段性暂缓日常提交（例如等待 Consultant 签约期间），可将 enabled 设为 true。"
+  },
+  "min_grade": "GOOD",
+  "max_corr_active": 0.7,
+  "warn_corr_active": 0.6,
+  "sharpe_exemption_ratio": 1.1,
+  "max_corr_stockpile": 0.6,
+  "min_last_year_sharpe": 0.5,
+  "min_positive_years": 4,
+  "min_siblings": 2,
+  "min_sibling_sharpe_ratio": 0.7
+}

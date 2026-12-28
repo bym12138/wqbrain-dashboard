@@ -1,0 +1,32 @@
+{
+  "round": "demo_starter_r1",
+  "description": "示例批量实验配置（仅含公开教科书级基础表达式，用于演示 run_batch_sim.py 用法）",
+  "default_settings": {
+    "instrumentType": "EQUITY",
+    "region": "USA",
+    "universe": "TOP3000",
+    "delay": 1,
+    "decay": 6,
+    "neutralization": "INDUSTRY",
+    "truncation": 0.08,
+    "pasteurization": "ON",
+    "unitHandling": "VERIFY",
+    "nanHandling": "ON",
+    "language": "FASTEXPR",
+    "testPeriod": "P1Y"
+  },
+  "items": [
+    {
+      "id": "demo_1a",
+      "hypothesis_zh": "基准测试：最简 1 日收益率短反转（检验量价反转基准换手与表现）",
+      "change_zh": "基准对照",
+      "expression": "rank(-returns)"
+    },
+    {
+      "id": "demo_1b",
+      "hypothesis_zh": "按过去 20 日自身波动率缩放 1 日跌幅，并用 3 倍标准差去极值防止暴雷股干扰",
+      "change_zh": "加入波动率缩放与 winsorize(std=3)",
+      "expression": "winsorize(-returns / ts_std_dev(returns, 20), std=3)"
+    }
+  ]
+}

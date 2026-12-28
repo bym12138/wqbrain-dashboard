@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Refuse commits that contain BRAIN credentials or personal alpha IDs."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+
+
+def main() -> int:
+    secrets: set[str] = set()
+    cfg = ROOT / "config" / "brain_user_config.json"
+    if cfg.exists():
+        creds = json.loads(cfg.read_text(encoding="utf-8")).get("credentials") or {}
+        secrets = {str(v) for v in creds.values() if v and len(str(v)) >= 6}
+    ids: set[str] = set()
+    db = ROOT / ".agents" / "skills" / "wq-alpha-research" / "alpha_db.json"
+    if db.exists():
+        ids = set(json.loads(db.read_text(encoding="utf-8")).get("alphas") or {})
+
+    names = subprocess.check_output(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]).decode().split("\0")
+    bad = []
+    for name in filter(None, names):
+        text = subprocess.check_output(["git", "show", f":{name}"]).decode("utf-8", errors="ignore")
+        if any(s in text for s in secrets):
+            bad.append(f"{name}: BRAIN 登录凭据")
+        hit = ids & set(re.findall(r"(?<![A-Za-z0-9])[A-Za-z0-9]{7,8}(?![A-Za-z0-9])", text))
+        if hit:
+            bad.append(f"{name}: 个人 Alpha ID {', '.join(sorted(hit)[:3])}")
+    if bad:
+        print("提交被拦下：", *bad, sep="\n  ", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

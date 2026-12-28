@@ -1,0 +1,31 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Credentials (NEVER commit)
+config/brain_user_config.json
+credential.txt
+.env
+.env.*
+*.credentials
+
+# Personal research data (contains personal alpha IDs)
+.agents/skills/wq-alpha-research/alpha_db.json
+alpha_db.json
+config/alpha_notes.json
+config/mining_playbooks.json
+config/research_journal.md
+config/delay0_research_backlog.json
+config/option_research_queue.json
+interview_cheat_sheet.md
+
+# Generated outputs, logs & local backups
+dashboard/
+logs/
+backups/
+*.log
+*.tmp
+.DS_Store
