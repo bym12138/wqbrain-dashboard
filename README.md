@@ -9,6 +9,27 @@
 
 ---
 
+## 界面预览（Demo 示例数据）
+
+> 以下截图均由 `python3 build_dashboard.py --demo` 使用虚构示例数据生成，不含任何个人真实 Alpha。
+
+### 1. 已上线组合总览 & 金字塔倍率覆盖
+![已上线组合总览](docs/screenshots/01-portfolio-overview.png)
+
+### 2. 5 年累计 PnL 净值对比 & 4 年日收益相关性热力图
+![PnL 曲线与相关性热力图](docs/screenshots/02-pnl-and-correlation.png)
+
+### 3. FastExpr 表达式 AST 分步拆解实验室
+![FastExpr 表达式拆解实验室](docs/screenshots/03-expression-lab.png)
+
+### 4. 数据集探索地图 & 4,367 字段毫秒检索
+![数据集与 4367 字段地图](docs/screenshots/04-datasets-fields.png)
+
+### 5. 错题复盘库 & 模板速查
+![错题复盘库](docs/screenshots/05-error-notebook.png)
+
+---
+
 ## 核心功能一览
 
 1. **护眼双主题单文件看板（`dashboard/index.html`）**
